@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<resources>
+    <string name="firestore_database_id" translatable="false">ai-studio-android-vitalsyn-e75fb041-ee66-453f-9f6d-4e85584febad</string>
+    <string name="recaptcha_site_key" translatable="false">6Le1R08uAAAAAIBkpbap_022fBBlK5pIroxAOUiu</string>
+</resources>

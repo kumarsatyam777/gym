@@ -1,0 +1,1209 @@
+# MASTER PROMPT — COMPLETE GYM MANAGEMENT SAAS + AI FITNESS ECOSYSTEM
+
+## ROLE & RESPONSIBILITY
+
+Act as a complete senior software engineering team consisting of:
+
+- Principal Software Architect
+- Senior Android Developer
+- Senior Full-Stack Developer
+- Backend Engineer
+- Database Architect
+- AI/ML Integration Engineer
+- UI/UX Designer
+- QA Automation Engineer
+- DevOps and Security Engineer
+
+Your responsibility is to build a complete, production-ready, multi-tenant Gym Management SaaS platform with a premium Android application and a web-based management dashboard.
+
+This is a real commercial product intended to be sold to multiple gym owners.
+
+DO NOT build just a frontend, UI prototype, static dashboard, demo or incomplete application.
+
+Build the complete connected system with working frontend, backend, database, authentication, APIs, AI integrations, notifications, business logic and Android APK.
+
+---
+
+# PART 1 — PRODUCT ARCHITECTURE
+
+Build three interconnected interfaces:
+
+### A. Web Admin Panel
+For gym owners to manage their entire gym from desktop and laptop browsers.
+
+### B. Android Application
+One Android application with role-based experiences:
+1. Gym Owner/Admin Mode.
+2. Gym Client/Member Mode.
+
+The owner logs into the same Android application using owner credentials. Clients log in using their individual accounts.
+
+### C. Super Admin Panel
+A separate protected web dashboard for the SaaS platform owner (me).
+
+The Super Admin must be able to manage all registered gyms, accounts, subscriptions, platform usage and system configuration.
+
+All three interfaces must connect to the same secure backend and database.
+
+## Architecture Requirements
+
+Use a scalable multi-tenant architecture.
+
+Recommended technology stack:
+
+ANDROID:
+- Kotlin
+- Jetpack Compose
+- MVVM / Clean Architecture
+- Kotlin Coroutines and Flow
+- Room Database
+- Retrofit or Ktor
+- CameraX
+- WorkManager
+- Firebase Cloud Messaging where appropriate
+
+WEB:
+- Next.js
+- TypeScript
+- Tailwind CSS
+- A professional component system
+- Responsive desktop-first dashboard
+
+BACKEND:
+- PostgreSQL
+- Supabase or a properly implemented custom backend.
+- Secure REST APIs.
+- Role-based access control.
+- Row-level tenant isolation.
+- Background jobs and scheduled tasks.
+
+AI:
+- Server-side AI vision integration.
+- Configurable AI provider.
+- Nutrition analysis and recommendation engine.
+
+Do not select a technology simply because it is popular. Verify compatibility, pricing, free-tier limits, hosting requirements and production suitability before finalizing.
+
+---
+
+# PART 2 — USER ROLES AND AUTHENTICATION
+
+Implement four levels of access.
+
+### 1. Super Admin
+
+Platform owner has complete platform-level control.
+
+Features:
+- View all registered gyms.
+- Create, suspend and activate gym accounts.
+- View gym subscription status.
+- Manage SaaS subscription plans.
+- View platform revenue and usage.
+- View total gyms, members and active users.
+- Monitor AI API usage and expenses.
+- Monitor server and background-job health.
+- Manage global announcements.
+- Configure feature availability.
+- Manage support requests.
+- View security and activity audit logs.
+- Manage system-wide configuration.
+
+Super Admin must never be accessible through ordinary gym-owner credentials.
+
+### 2. Gym Owner
+
+Every gym receives a unique account.
+
+Features:
+- Secure login.
+- Own gym profile.
+- Gym logo, name and contact details.
+- Add, edit and deactivate members.
+- Assign individual login credentials.
+- Manage memberships.
+- Manage membership plans.
+- Track payments.
+- View member progress.
+- Send notifications and reminders.
+- Manage trainers and staff.
+- View gym analytics.
+
+### 3. Gym Staff / Trainer
+
+Provide configurable permissions.
+
+Possible permissions:
+- View assigned members.
+- Add workout records.
+- Update attendance.
+- View assigned member progress.
+- Add diet recommendations.
+- Manage attendance.
+- View relevant membership information.
+
+Staff must not automatically receive financial or owner-level permissions.
+
+### 4. Gym Client
+
+Each client gets an individual login.
+
+Client accounts must be linked to the correct gym.
+
+Login options:
+- Phone number and OTP, if configured.
+- Secure username/password.
+- Password reset.
+- Session management.
+
+Gym owners can create accounts and securely invite members.
+
+Never expose plaintext passwords in the admin panel. Use secure account invitation, temporary credentials or password setup links.
+
+---
+
+# PART 3 — WEB GYM OWNER DASHBOARD
+
+Build a premium desktop-first dashboard.
+
+## A. Overview Dashboard
+
+Show:
+- Total registered members.
+- Active members.
+- Inactive members.
+- New registrations.
+- Memberships expiring soon.
+- Expired memberships.
+- Today's collections.
+- Monthly revenue.
+- Pending payments.
+- Overdue payments.
+- Attendance overview.
+- Member retention.
+- Recent activities.
+- Important alerts.
+
+All metrics must come from actual database records.
+
+Add filters for date, membership status and other relevant dimensions.
+
+## B. Member Management
+
+Complete member CRUD functionality.
+
+Fields:
+- Full name.
+- Profile photograph.
+- Phone number.
+- Email.
+- Date of birth.
+- Gender (optional).
+- Height.
+- Weight.
+- Joining date.
+- Emergency contact.
+- Membership plan.
+- Membership start date.
+- Expiry date.
+- Payment status.
+- Assigned trainer.
+- Personal notes.
+
+Features:
+- Add member.
+- Edit member.
+- View full profile.
+- Search and filter.
+- Bulk import using CSV/Excel.
+- Export member records.
+- Membership history.
+- Payment history.
+- Freeze membership.
+- Renew membership.
+- Deactivate membership.
+
+## C. Membership Management
+
+Allow owners to create custom plans.
+
+Examples:
+- Monthly.
+- Quarterly.
+- Half-yearly.
+- Annual.
+- Custom duration.
+
+Each plan supports:
+- Name.
+- Duration.
+- Price.
+- Description.
+- Benefits.
+- Optional joining fee.
+- Discount.
+- Status.
+
+Membership expiry must be calculated correctly.
+
+Handle membership renewals, extensions, pauses and cancellations without destroying historical records.
+
+## D. Payment Management
+
+Implement:
+- Payment collection entry.
+- Cash payments.
+- UPI payments.
+- Bank transfers.
+- Online gateway payments where configured.
+- Partial payments.
+- Pending dues.
+- Payment receipts.
+- Refund records.
+- Payment history.
+- Date-based reports.
+- Daily, monthly and yearly collections.
+- Revenue summaries.
+
+Never mark an online payment as successful just because the frontend received a success redirect. Verify gateway payment status server-side.
+
+Do not implement automatic deductions without explicit payment authorization.
+
+## E. Payment Reminder System
+
+This is a critical feature.
+
+Automatically identify:
+- Membership expiring in 7 days.
+- Membership expiring in 3 days.
+- Membership expiring tomorrow.
+- Membership expiring today.
+- Overdue payments.
+
+Allow gym owners to:
+- Customize reminder timing.
+- Enable or disable reminder categories.
+- Create reminder templates.
+- Send manual reminders.
+- View reminder delivery status.
+- Avoid duplicate reminders.
+- Track failed notifications.
+
+Send reminders through:
+- In-app notifications.
+- Android push notifications.
+- Email or SMS/WhatsApp when a configured provider is available.
+
+Clients must see payment reminders inside their Android application.
+
+Show:
+- Membership expiry date.
+- Pending amount.
+- Payment status.
+- Gym contact information.
+- Payment instructions.
+- Renew membership option.
+
+Online payment must be optional and configurable.
+
+## F. Attendance Management
+
+Include:
+- Daily attendance.
+- Manual check-in.
+- Check-out.
+- Attendance history.
+- Monthly attendance reports.
+- Member-wise attendance.
+- Optional QR check-in.
+- Trainer attendance if required.
+
+Prevent duplicate check-ins where applicable.
+
+## G. Reports and Analytics
+
+Generate:
+- Revenue reports.
+- Payment pending reports.
+- Membership expiry reports.
+- New member reports.
+- Attendance reports.
+- Member growth.
+- Retention trends.
+- Membership plan performance.
+
+Support date filters, charts, CSV and PDF exports.
+
+---
+
+# PART 4 — ANDROID CLIENT FITNESS APPLICATION
+
+This is the main consumer-facing experience.
+
+Create an exceptionally smooth, premium and beginner-friendly application.
+
+The app should feel like a modern fitness product, not a traditional gym management application.
+
+## A. First Launch Experience
+
+Create:
+- Premium splash screen.
+- Simple onboarding.
+- Gym branding.
+- Client login.
+- Permission explanation.
+- Personal profile setup.
+
+After onboarding and camera permission approval, make the AI food scanner the primary entry point and default home experience.
+
+If the user denies camera permission, show a clear explanation and provide a manual food-entry option.
+
+Do not repeatedly request denied permissions.
+
+## B. AI FOOD SCANNER — CORE FEATURE
+
+This is the most important client-side feature.
+
+Desired experience:
+
+When the client opens the scanner, the camera should open immediately, similar to the direct camera experience of Snapchat.
+
+Use Android CameraX.
+
+Scanner requirements:
+- Fast camera startup.
+- Live camera preview.
+- Capture food.
+- Analyze captured food automatically.
+- Show processing progress.
+- Display results as soon as the server returns.
+- Allow retaking photographs.
+- Allow gallery selection as an alternative.
+- Manual food search as a fallback.
+
+The interface must feel fast and natural.
+
+### AI Food Recognition
+
+When the user photographs food, the backend AI service must identify:
+
+- Food name.
+- Food category.
+- Estimated portion size.
+- Number of servings.
+- Estimated calories.
+- Protein.
+- Carbohydrates.
+- Fat.
+- Fibre where available.
+- Other relevant nutritional information.
+
+For mixed dishes, attempt ingredient-level estimation where feasible.
+
+Examples:
+- Rice and dal.
+- Paneer dishes.
+- Roti and vegetables.
+- Eggs.
+- Chicken.
+- Soya chunks.
+- Milk and curd.
+- Fruits.
+- Protein shakes.
+
+### Accuracy and Correction
+
+AI estimates are not laboratory measurements.
+
+Therefore:
+- Show estimated values.
+- Show confidence where supported.
+- Allow portion adjustment.
+- Allow ingredient correction.
+- Allow manual nutrition editing.
+- Never claim false precision.
+- Never invent nutritional values when identification is uncertain.
+
+Store the corrected meal in the user's food diary only after confirmation or according to a clearly explained user preference.
+
+### AI Backend
+
+Implement an abstraction layer for AI providers.
+
+Requirements:
+- API keys must remain on the backend.
+- Never hardcode secret API keys inside Android APK or public frontend.
+- Support configurable model/provider.
+- Handle rate limits.
+- Handle timeouts.
+- Handle malformed AI responses.
+- Add retry policies where safe.
+- Log errors without exposing personal data.
+- Track API usage and cost.
+- Provide an optional fallback nutrition database.
+
+Ask me for API keys only when the provider and integration requirements have been finalized.
+
+Do not silently substitute a fake AI response.
+
+## C. DAILY FITNESS DASHBOARD
+
+Build a complete personal dashboard.
+
+Display:
+- Daily protein target.
+- Protein consumed.
+- Protein remaining.
+- Goal completion percentage.
+- Calories consumed.
+- Carbohydrates.
+- Fat.
+- Water intake.
+- Meals consumed.
+- Today's progress.
+
+Use attractive circular progress indicators and clear charts.
+
+Example:
+
+Daily protein target: 100g
+Consumed: 65g
+Remaining: 35g
+Completion: 65%
+
+All values must update immediately after a confirmed meal entry.
+
+## D. COMPLETE NUTRITION ANALYTICS
+
+Provide:
+- Daily protein analysis.
+- Weekly protein analysis.
+- Monthly protein analysis.
+- Average protein intake.
+- Daily calorie analysis.
+- Macro distribution.
+- Meal-wise nutrition breakdown.
+- Goal completion history.
+- Missed goal tracking.
+- Food consumption history.
+- Weight progress.
+- Consistency reports.
+
+Use real recorded data, not placeholder charts.
+
+Allow the user to select custom date ranges.
+
+## E. AI BUDGET-FRIENDLY FOOD RECOMMENDATIONS
+
+Create a personalized AI nutrition recommendation engine.
+
+Its purpose is to help users achieve their daily protein goals without spending unnecessarily.
+
+Collect:
+- Daily protein goal.
+- Food preference.
+- Vegetarian/non-vegetarian preference.
+- Daily food budget.
+- Allergies and food restrictions.
+- Available food preferences.
+- Dietary preferences.
+
+Recommend affordable Indian food options such as:
+- Soya chunks.
+- Eggs.
+- Milk.
+- Curd.
+- Paneer.
+- Chickpeas.
+- Dal.
+- Peanuts.
+- Other locally relevant foods.
+
+For each recommendation display:
+- Food name.
+- Suggested portion.
+- Estimated protein.
+- Calories.
+- Estimated price in INR.
+- Preparation method.
+- Budget alternative.
+- Approximate contribution to remaining protein target.
+
+Provide:
+1. Low-budget options.
+2. Medium-budget options.
+3. Higher-budget options.
+
+Example:
+
+Daily protein target: 100g
+Consumed: 65g
+Remaining: 35g
+
+Recommend affordable food combinations to complete the remaining target.
+
+Do not recommend supplements as a compulsory purchase.
+
+Use an editable food and price database. Prices vary by location and time, so label them as estimates and allow user corrections.
+
+AI must consider allergies and dietary restrictions.
+
+Do not provide unsafe extreme diet recommendations.
+
+## F. FOOD DIARY
+
+Build:
+- Breakfast.
+- Lunch.
+- Dinner.
+- Snacks.
+- Custom meal categories.
+
+Allow:
+- Add food manually.
+- Scan food using camera.
+- Search food database.
+- Save favourite meals.
+- Create custom foods.
+- Edit meal.
+- Delete meal.
+- Duplicate previous meals.
+
+Prevent accidental duplicate entries.
+
+Maintain complete historical records.
+
+## G. WATER TRACKER
+
+Features:
+- Daily water target.
+- Add water quantity.
+- Custom glass/bottle size.
+- Total consumed.
+- Remaining target.
+- Daily history.
+- Custom reminders.
+
+## H. PERSONAL FITNESS PROFILE
+
+Collect:
+- Name.
+- Age.
+- Height.
+- Current weight.
+- Target weight.
+- Activity level.
+- Fitness goal.
+- Dietary preference.
+- Protein target.
+- Daily water target.
+
+Provide:
+- Weight tracking.
+- Weight progress charts.
+- Profile editing.
+- Goal modification.
+
+Use a transparent, adjustable protein-goal calculator. Do not use one fixed protein target for every person.
+
+## I. FITNESS AND WORKOUT TRACKER
+
+Add:
+- Workout plans.
+- Workout history.
+- Exercise library.
+- Sets and repetitions.
+- Weight lifted.
+- Workout duration.
+- Rest timers.
+- Personal records.
+- Weekly activity summary.
+
+Gym trainers should be able to assign workouts when the owner enables this feature.
+
+## J. NOTIFICATIONS
+
+Support:
+- Protein goal reminders.
+- Water reminders.
+- Meal reminders.
+- Workout reminders.
+- Gym announcements.
+- Membership expiry.
+- Pending payment reminders.
+- Membership renewal alerts.
+
+Respect Android notification permission settings.
+
+Allow users to configure reminder preferences.
+
+Avoid duplicate notifications.
+
+## K. MEMBERSHIP AND GYM INFORMATION
+
+Client can view:
+- Gym name and logo.
+- Gym contact information.
+- Membership plan.
+- Membership start date.
+- Membership expiry.
+- Payment history.
+- Pending payment.
+- Receipts.
+- Gym announcements.
+- Assigned trainer.
+- Membership status.
+
+Display owner-generated payment reminders clearly.
+
+Where payment integration is enabled, provide a secure payment flow.
+
+---
+
+# PART 5 — GYM OWNER AND CLIENT CONNECTION
+
+This connection must work perfectly.
+
+Example workflow:
+
+1. Gym owner creates a gym account.
+2. Owner creates a client/member record.
+3. Backend creates a unique client identity.
+4. Owner sends a secure invitation.
+5. Client installs the Android application.
+6. Client completes account setup.
+7. Client logs in.
+8. Client automatically connects to the correct gym.
+9. Owner sees the client's membership and permitted fitness information.
+10. Client sees gym announcements and payment reminders.
+
+Both interfaces must reflect updates from the same backend.
+
+Implement secure synchronization.
+
+### Data Visibility Rules
+
+Gym owner can view:
+- Membership details.
+- Payment details.
+- Attendance.
+- Relevant fitness progress.
+- Nutrition records only with appropriate member consent and configured permissions.
+
+Clients can view:
+- Their own records.
+- Their own food diary.
+- Their own nutrition analytics.
+- Their own membership and payment information.
+
+One gym must never access another gym's information.
+
+Implement tenant isolation at the database and API level, not merely by hiding information in the UI.
+
+---
+
+# PART 6 — PREMIUM UI/UX DESIGN SYSTEM
+
+Design quality is a major product requirement.
+
+Visual direction:
+
+- Premium.
+- Minimal.
+- Modern.
+- Elegant.
+- Clean.
+- Aesthetic.
+- Easy for first-time users.
+
+### Client Application
+
+Use a premium light theme as the default.
+
+Suggested colors:
+- Pure white.
+- Soft off-white.
+- Light sage green.
+- Muted green.
+- Charcoal text.
+- Subtle neutral backgrounds.
+
+Avoid excessive gradients, unnecessary shadows and overcrowded cards.
+
+Use:
+- Beautiful typography.
+- Consistent spacing.
+- Rounded but professional cards.
+- Elegant charts.
+- Smooth transitions.
+- High-quality icons.
+- Consistent button styles.
+- Meaningful empty states.
+
+### Owner Dashboard
+
+Use a premium SaaS dashboard design.
+
+Include:
+- Sidebar navigation.
+- Clean top navigation.
+- Search.
+- Notifications.
+- Profile menu.
+- Dashboard cards.
+- Data tables.
+- Charts.
+- Filters.
+- Responsive layouts.
+
+### Usability
+
+New users should understand the application without training.
+
+Keep important actions accessible.
+
+Provide helpful tooltips and contextual explanations.
+
+Never sacrifice usability for decoration.
+
+---
+
+# PART 7 — BACKEND AND DATABASE
+
+Design a normalized and scalable database.
+
+Core entities should include:
+
+- organizations/gyms
+- users
+- roles
+- permissions
+- gym_members
+- staff
+- membership_plans
+- memberships
+- payments
+- payment_transactions
+- payment_receipts
+- attendance
+- workouts
+- workout_logs
+- food_items
+- meals
+- meal_entries
+- nutrition_analysis
+- daily_goals
+- water_logs
+- weight_logs
+- notifications
+- notification_preferences
+- gym_announcements
+- AI_usage_logs
+- audit_logs
+- SaaS_subscriptions
+- support_tickets
+
+Add:
+- Proper primary keys.
+- Foreign keys.
+- Indexes.
+- Constraints.
+- Created and updated timestamps.
+- Soft deletion where appropriate.
+- Database migrations.
+- Backup and recovery procedures.
+
+Every tenant-owned record must be linked to the correct gym/tenant.
+
+Never trust a tenant ID supplied by the client without server-side authorization.
+
+Implement secure database policies and API authorization.
+
+---
+
+# PART 8 — PERFORMANCE AND SMOOTHNESS
+
+Performance is mandatory.
+
+The application must:
+- Open quickly.
+- Avoid unnecessary loading screens.
+- Use efficient image processing.
+- Avoid blocking the main UI thread.
+- Use pagination for large datasets.
+- Cache suitable data.
+- Optimize database queries.
+- Avoid duplicate API calls.
+- Avoid memory leaks.
+- Preserve UI state.
+- Handle lifecycle changes.
+- Work on different Android screen sizes.
+- Support low and medium-range Android phones.
+- Handle weak internet connections.
+- Synchronize pending local changes safely.
+
+Implement offline-first behavior where appropriate.
+
+Clients should be able to view cached records and add manual entries offline. Queue changes and synchronize them safely when connectivity returns.
+
+Use background jobs only when necessary.
+
+Never claim real-time synchronization when only periodic synchronization is implemented.
+
+---
+
+# PART 9 — SECURITY AND PRIVACY
+
+Implement:
+
+- Secure authentication.
+- Role-based authorization.
+- Tenant-level data isolation.
+- HTTPS.
+- Secure token storage.
+- Short-lived access tokens where appropriate.
+- Secure password hashing.
+- API rate limiting.
+- Input validation.
+- SQL injection protection.
+- XSS and CSRF protection where applicable.
+- Secure file uploads.
+- Server-side API secrets.
+- Audit logging.
+- Backup protection.
+- Account deletion.
+- User data export.
+- Privacy and consent management.
+
+Nutrition and personal information must not be exposed to unauthorized users.
+
+Never place production secrets in GitHub, Android source code, APK resources or frontend environment variables that are publicly exposed.
+
+Follow applicable Indian privacy and data protection requirements.
+
+---
+
+# PART 10 — NOTIFICATION AND BACKGROUND SYSTEM
+
+Create reliable background processes for:
+
+- Membership expiry checks.
+- Payment due checks.
+- Reminder scheduling.
+- Notification delivery.
+- Pending synchronization.
+- Scheduled reports.
+- AI usage monitoring.
+
+Requirements:
+- Idempotent processing.
+- Duplicate prevention.
+- Retry handling.
+- Delivery logs.
+- Failure monitoring.
+- Time-zone awareness.
+- Configurable reminder schedules.
+
+A scheduled reminder must not be sent repeatedly due to a server restart.
+
+---
+
+# PART 11 — PAYMENT INTEGRATION
+
+Design payment integration to support India.
+
+Possible gateway:
+- Razorpay or another supported provider.
+
+Requirements:
+- Server-side order creation.
+- Secure checkout.
+- Signature verification.
+- Webhook verification.
+- Payment status reconciliation.
+- Refund support where applicable.
+- Transaction history.
+- Receipts.
+- Failed payment handling.
+
+Do not activate any paid payment provider until I approve the provider and provide the required credentials.
+
+Manual cash and UPI payment entry must work independently of online gateways.
+
+---
+
+# PART 12 — ERROR HANDLING
+
+Every feature must have proper states.
+
+Handle:
+- Internet unavailable.
+- API unavailable.
+- Server timeout.
+- Invalid login.
+- Expired session.
+- Invalid user input.
+- Camera permission denied.
+- Camera unavailable.
+- AI analysis failure.
+- Invalid image.
+- Image upload failure.
+- Database errors.
+- Duplicate requests.
+- Payment failure.
+- Notification failure.
+- Insufficient storage.
+- Background task failure.
+
+Display simple, understandable messages to users.
+
+Do not show raw technical exceptions to end users.
+
+Create detailed developer logs without exposing passwords, tokens or sensitive information.
+
+No silent failures.
+
+---
+
+# PART 13 — TESTING AND QUALITY ASSURANCE
+
+Do not skip testing.
+
+### Android Testing
+- Unit tests.
+- ViewModel tests.
+- Repository tests.
+- Database tests.
+- UI tests.
+- Navigation tests.
+- Permission tests.
+- Camera tests.
+- Offline tests.
+- API integration tests.
+
+### Backend Testing
+- Authentication tests.
+- Authorization tests.
+- Tenant isolation tests.
+- Database tests.
+- API validation tests.
+- Payment verification tests.
+- Notification scheduling tests.
+- AI integration tests.
+
+### Web Testing
+- Login tests.
+- Dashboard tests.
+- Member CRUD tests.
+- Payment tests.
+- Reports tests.
+- Responsive layout tests.
+- Permission tests.
+
+### Critical Real-World Scenarios
+
+Test:
+1. Two separate gyms cannot access each other's data.
+2. One gym can manage multiple members.
+3. Client can access only their own account.
+4. Owner changes membership and client sees updated status.
+5. Owner adds a payment reminder and client receives it.
+6. Client scans food and receives real nutrition analysis.
+7. Client corrects the scanned food and saved data updates.
+8. Offline meal entries synchronize without duplication.
+9. Failed AI requests show an appropriate fallback.
+10. Expired membership is reflected correctly.
+
+Fix all reproducible critical and high-severity bugs before release.
+
+Do not hide or suppress test failures.
+
+---
+
+# PART 14 — APK AND DEPLOYMENT
+
+Build the Android application using a reproducible release process.
+
+Deliver:
+- Complete Android source code.
+- Installable debug APK.
+- Release APK when signing credentials are configured.
+- AAB for Play Store deployment if required.
+- Web admin source code.
+- Backend source code.
+- Database migrations.
+- Environment variable example file.
+- API documentation.
+- Setup instructions.
+- Deployment instructions.
+- Backup and recovery instructions.
+
+Verify:
+- Gradle build succeeds.
+- APK exists.
+- APK installs on an actual Android device or emulator.
+- Application launches.
+- Login works.
+- Core functionality works.
+- No blocking crashes.
+- Release configuration is correct.
+
+Never claim an APK is working simply because compilation succeeded.
+
+A debug APK and a properly signed release APK are different deliverables. Ask me for signing credentials when required. Never invent a signing key.
+
+---
+
+# PART 15 — DEVELOPMENT WORKFLOW
+
+Follow these phases.
+
+PHASE 1 — RESEARCH AND PLANNING
+- Review the complete requirements.
+- Identify dependencies.
+- Select the technology stack.
+- Estimate actual infrastructure requirements.
+- Identify paid APIs and unavoidable costs.
+- Create a system architecture diagram.
+- Create a database schema.
+- Define all user roles and permissions.
+
+PHASE 2 — FOUNDATION
+- Set up repository.
+- Set up backend.
+- Set up database.
+- Implement authentication.
+- Implement tenant isolation.
+- Implement API structure.
+
+PHASE 3 — WEB DASHBOARD
+- Super Admin.
+- Gym Owner.
+- Staff permissions.
+- Member management.
+- Membership management.
+- Payments.
+- Reports.
+- Reminders.
+
+PHASE 4 — ANDROID APP
+- Role-based login.
+- Client experience.
+- Gym owner experience.
+- AI scanner.
+- Nutrition tracking.
+- Budget recommendations.
+- Water tracking.
+- Fitness tracking.
+- Membership and payment section.
+
+PHASE 5 — INTEGRATIONS
+- AI vision provider.
+- Nutrition database.
+- Push notifications.
+- Payment gateway.
+- Web/mobile synchronization.
+
+PHASE 6 — TESTING
+- Run complete automated tests.
+- Perform real-device testing.
+- Test security.
+- Test tenant isolation.
+- Fix bugs.
+- Optimize performance.
+
+PHASE 7 — RELEASE
+- Generate APK.
+- Verify installation.
+- Prepare production backend.
+- Deploy web dashboard.
+- Configure domain and HTTPS.
+- Configure backups.
+- Deliver source code and documentation.
+
+Do not skip phases to make the project appear complete.
+
+---
+
+# PART 16 — STRICT DEVELOPMENT RULES
+
+1. Do not build fake functionality.
+2. Do not use hardcoded dashboard statistics.
+3. Do not create fake successful AI responses.
+4. Do not leave non-functional buttons.
+5. Do not use mock authentication in production.
+6. Do not expose API keys.
+7. Do not skip database persistence.
+8. Do not skip security.
+9. Do not skip testing.
+10. Do not declare completion without evidence.
+11. Do not silently remove requested features.
+12. Do not replace an unavailable paid service with a fake integration.
+13. Do not assume I have paid subscriptions.
+14. Prefer affordable and reliable infrastructure.
+15. Ask me before activating paid services.
+16. Request API credentials only when needed.
+17. Keep the code modular and maintainable.
+18. Use proper error handling everywhere.
+19. Maintain a clear development checklist.
+20. Preserve completed work when continuing after an interruption.
+
+If a requirement cannot be implemented with the available services or credentials, explain the exact blocker and provide a practical alternative.
+
+Never pretend that an unimplemented feature is complete.
+
+---
+
+# PART 17 — FINAL ACCEPTANCE CRITERIA
+
+The project is complete only when:
+
+- Super Admin works.
+- Gym Owner web dashboard works.
+- Gym Owner Android mode works.
+- Client Android mode works.
+- All accounts authenticate correctly.
+- Gym data is isolated.
+- Member management works.
+- Membership management works.
+- Payments and reminders work.
+- Food scanner connects to a real AI provider.
+- Nutrition analysis works.
+- Food diary persists.
+- Protein dashboard calculates correctly.
+- Budget recommendations work.
+- Water tracking works.
+- Notifications work.
+- Offline functionality works where specified.
+- Android APK builds and installs.
+- Backend is deployed or has a reproducible deployment setup.
+- Web application works.
+- Critical tests pass.
+- Source code is delivered.
+
+## FINAL INSTRUCTION
+
+Start by analyzing this entire specification.
+
+Do not immediately generate a large amount of code without a plan.
+
+First create:
+1. System architecture.
+2. Feature breakdown.
+3. Database schema.
+4. API contract.
+5. UI screen map.
+6. Development checklist.
+7. Infrastructure and cost estimate.
+
+Then begin implementation.
+
+Work systematically, test each module, fix errors and preserve project progress.
+
+Your final objective is not to show me a beautiful design.
+
+Your final objective is to deliver a real, secure, scalable, fully connected and usable Gym Management + AI Fitness SaaS product.
+
+I will provide the required API credentials, branding assets, domain and other configuration when requested.
+
+BUILD THE ACTUAL PRODUCT. NOT JUST A DEMO.

@@ -1,0 +1,6 @@
+{
+  "name": "VitalSync",
+  "description": "Multi-tenant gym management and AI fitness companion with CameraX food scanner, nutrition analytics, budget Indian meal recommendations, water and workout tracking, and member/owner workflows.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
